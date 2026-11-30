@@ -9,7 +9,8 @@ spec:
   strategy:
     type: RollingUpdate
     rollingUpdate:
-      maxUnavailable: 0        # Es darf zu keinem Zeitpunkt ein Pod fehlen
+      # Standard wäre je 25 %, hier bewusst schärfer gesetzt:
+      maxUnavailable: 0        # Es darf kein Pod fehlen
       maxSurge: 2              # Es dürfen zwei zusätzliche Pods entstehen
   selector:
     matchLabels:

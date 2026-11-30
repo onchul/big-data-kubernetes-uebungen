@@ -4,7 +4,8 @@
   Der Soll-Zustand gilt weiter und wird laufend abgeglichen.
 - **Skalierung:** Geändert wurde eine Zahl, nicht die Anwendung. Der Service nimmt die neuen
   Pods über ihr Label auf.
-- **Rolling Update:** Neue Version im laufenden Betrieb, in der Messung ausschließlich `200`.
+- **Rolling Update:** Neue Version im laufenden Betrieb, in der Messung ausschließlich
+  `200` — möglich durch die Bereitschaftsprüfung und das geordnete Beenden der alten Pods.
 - **Rollback:** ein Befehl zurück, auf demselben Weg.
 - **Fehlersuche:** `describe` zeigt, *was* nicht funktioniert, `logs` zeigt, *warum*.
 

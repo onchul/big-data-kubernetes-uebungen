@@ -103,8 +103,8 @@ curl -s -m 2 -o /dev/null -w "HTTP %{http_code}\n" localhost:30080
 ```{{exec}}
 
 Der Rollout bleibt stehen, die alten Pods laufen weiter und die Anwendung antwortet weiter
-mit `200`: Wegen `maxUnavailable: 0` wird kein alter Pod beendet, solange kein neuer bereit
-ist. Danach zurückrollen:
+mit `200`: Wegen des hier gesetzten `maxUnavailable: 0` wird kein alter Pod beendet,
+solange kein neuer bereit ist. Danach zurückrollen:
 
 ```bash
 kubectl rollout undo deployment/shop

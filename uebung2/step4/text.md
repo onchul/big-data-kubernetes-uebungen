@@ -51,16 +51,26 @@ wie viele etwas anderes?
 
 <details><summary>Was dabei geschehen ist</summary>
 
-Kubernetes hat die Pods einzeln ausgetauscht: erst neue gestartet, gewartet, bis die
-Readiness-Probe sie als bereit meldet, und erst dann alte beendet. Im Manifest steht
-`maxUnavailable: 0`, es darf also zu keinem Zeitpunkt ein Pod fehlen:
+Kubernetes hat die Pods einzeln ausgetauscht. Zwei Einstellungen im Manifest sorgen dafür,
+dass dabei keine Anfrage verloren geht:
+
+- **Bereitschaftsprüfung (`readinessProbe`):** Ein neuer Pod steht erst in der Adressliste
+  des Services, wenn er tatsächlich antwortet.
+- **Geordnetes Beenden (`preStop`):** Ein alter Pod wird zuerst aus dem Service genommen und
+  erst fünf Sekunden später gestoppt, damit laufende Anfragen zu Ende bedient werden.
+
+Deshalb stehen in der Messung ausschließlich `200`. Ein `000` wäre eine abgebrochene
+Verbindung.
+
+Die **Strategie** steuert dagegen nicht die Fehlerfreiheit, sondern die Kapazität während
+des Austauschs:
 
 ```bash
 kubectl describe deployment shop | grep -A 3 RollingUpdateStrategy
 ```{{exec}}
 
-Ein beendeter Pod wird zuerst aus dem Service genommen und erst fünf Sekunden später
-gestoppt (`preStop`), damit bereits laufende Anfragen noch beantwortet werden. Deshalb
-stehen in der Messung ausschließlich `200`. Ein `000` wäre eine abgebrochene Verbindung.
+Standardmäßig stehen beide Werte auf 25 %, es dürfte also zeitweise ein Pod fehlen. In
+diesem Manifest sind sie bewusst schärfer gesetzt: Es laufen durchgehend mindestens fünf
+Pods, und es entstehen höchstens zwei zusätzliche.
 
 </details>
