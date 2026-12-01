@@ -9,6 +9,6 @@ Das Terminal rechts ist mit einem Cluster aus zwei Knoten verbunden.
 - **Tipp** und **Lösung** lassen sich in jedem Schritt aufklappen.
 - Alle benötigten Befehle stehen auf der Befehlsübersicht an der Wand.
 
-Bearbeitungszeit 12 Minuten, Partnerarbeit zu zweit. `k` ist die Kurzform für `kubectl`,
+Bearbeitungszeit 16 Minuten, Partnerarbeit zu zweit. `k` ist die Kurzform für `kubectl`,
 Tab-Vervollständigung ist aktiv. Unmittelbar nach dem Start braucht das Cluster einige
 Sekunden.

@@ -46,20 +46,46 @@ dahinter legt Kubernetes selbst an.
 
 </details>
 
-<details><summary>Zusatzaufgabe</summary>
+<details><summary>Zusatzaufgabe: Soll und Ist</summary>
 
-Jeder der drei Pods wurde einzeln zugeordnet. Die Entscheidungen stehen im Ereignisprotokoll:
+Euer Manifest hat 20 Zeilen, das Objekt im Cluster ist deutlich länger. Vergleicht beides.
+
+**Aufgabe**
+
+1. Findet im Ereignisprotokoll des Clusters die Einplanungen der Pods (Grund `Scheduled`).
+   Wie viele Einträge gibt es, und was sagt das darüber, wofür der Scheduler zuständig ist?
+2. Lasst euch das Deployment so ausgeben, wie das Cluster es gespeichert hat, und sucht den
+   Abschnitt, in dem nicht steht, was ihr wollt, sondern was gerade tatsächlich ist.
+   Schreibt den Namen dieses Abschnitts in die Datei `/root/istzustand.txt`{{copy}}
+
+</details>
+
+<details><summary>Zusatzaufgabe: Lösung</summary>
 
 ```bash
 kubectl get events --field-selector reason=Scheduled
 ```{{exec}}
 
-Und so sieht aus, was Kubernetes aus dem kurzen Manifest gemacht hat, mit allen
-Standardwerten und dem aktuellen Status:
+Drei Einträge, einer je Pod. Der Scheduler entscheidet für jeden einzelnen Pod, nicht
+einmalig für das Deployment.
 
 ```bash
-kubectl get deployment web -o yaml | head -n 40
+kubectl get deployment web -o yaml | head -n 30
 ```{{exec}}
+
+```bash
+kubectl get deployment web -o yaml | sed -n '/^status:/,$p'
+```{{exec}}
+
+```bash
+echo status > /root/istzustand.txt
+```{{exec}}
+
+Dazugekommen sind Angaben, die ihr nie geschrieben habt: Zeitstempel, interne Versionen,
+die Aktualisierungsstrategie — und vor allem ein zweiter Abschnitt. Unter `spec` steht der
+**Soll-Zustand**, den ihr beschrieben habt; unter `status` der **Ist-Zustand**, den das
+Cluster laufend einträgt, etwa die Zahl der bereiten Pods. Kubernetes vergleicht beides
+fortlaufend.
 
 </details>
 

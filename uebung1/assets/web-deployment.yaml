@@ -7,11 +7,11 @@ metadata:
   labels:
     app: web
 spec:
-  replicas: 3            # So viele Pods sollen laufen
+  replicas: 3
   selector:
     matchLabels:
-      app: web           # Diese Pods gehören zum Deployment
-  template:              # Bauplan für jeden einzelnen Pod
+      app: web
+  template:
     metadata:
       labels:
         app: web
