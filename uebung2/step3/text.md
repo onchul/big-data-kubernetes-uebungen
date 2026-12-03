@@ -41,21 +41,3 @@ nicht über Namen oder IP-Adressen. Ein Pod, der die Readiness-Probe nicht beste
 nicht darin und bekommt keine Anfragen.
 
 </details>
-
-<details><summary>Zusatzaufgabe: einem Pod das Label entziehen</summary>
-
-```bash
-kubectl label pod $(kubectl get pods -l app=shop -o jsonpath='{.items[0].metadata.name}') app=egal --overwrite
-kubectl get pods --show-labels
-kubectl get endpointslices -l kubernetes.io/service-name=shop
-```{{exec}}
-
-Der Pod fällt aus dem Service heraus, und das Deployment erzeugt sofort einen neuen, weil
-nun ein Pod mit `app=shop` fehlt. Der umbenannte Pod gehört zu nichts mehr und läuft weiter,
-bis er gelöscht wird:
-
-```bash
-kubectl delete pod -l app=egal
-```{{exec}}
-
-</details>

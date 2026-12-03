@@ -17,7 +17,8 @@ wartet `kubectl rollout status` mit dem Objekt `deployment/shop`.
 
 Mehrere Objekttypen lassen sich in einem `get` durch Kommas trennen.
 
-Für die HTTP-Anfrage genügt `curl localhost:30080`.
+Für die HTTP-Anfrage genügt `curl localhost:30080`; mit der Option `-I` kommen statt der
+Seite nur die Kopfzeilen zurück, darunter der Statuscode.
 
 </details>
 
@@ -37,10 +38,10 @@ kubectl get deployment,pods,service
 ```{{exec}}
 
 ```bash
-curl -s -m 2 -o /dev/null -w "HTTP %{http_code}\n" localhost:30080
+curl -I localhost:30080
 ```{{exec}}
 
 Erwartet: drei Pods im Zustand `Running`, ein Service `shop` vom Typ `NodePort` auf Port
-`30080` und `HTTP 200`.
+`30080` und als erste Zeile der Antwort `HTTP/1.1 200 OK`.
 
 </details>

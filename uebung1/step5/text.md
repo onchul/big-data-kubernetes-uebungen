@@ -88,6 +88,3 @@ Cluster laufend einträgt, etwa die Zahl der bereiten Pods. Kubernetes vergleich
 fortlaufend.
 
 </details>
-
-> **Frage für die Pause:** Was geschieht, wenn ein Pod gelöscht wird, der zu diesem Deployment
-> gehört? Merkt euch eure Vermutung, Block 2 beginnt damit.
